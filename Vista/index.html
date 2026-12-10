@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#f8f8f5"><title>INVENTARIO LAB · Flujo del almacén</title>
+ <link rel="stylesheet" href="/estilos.css">
+ <script src="/plotly.min.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-mark">IL<span class="brand-dot">●</span></span><span>INVENTARIO<span class="brand-light">LAB</span><small>SIMULACIÓN MONTE CARLO</small></span></a>
+ <nav class="top-nav"><a href="#almacen">Almacén</a><a href="#resultados">Resultados</a><a href="#modelo">Modelo</a></nav>
+ <span class="tag">UNL <i>·</i> DATOS SINTÉTICOS</span>
+</header>
+<main class="container" id="inicio">
+ <section class="hero">
+  <div class="hero-copy"><span class="eyebrow inverted"><span class="starburst">✳</span> LABORATORIO INTERACTIVO / SIMULACIÓN</span><h1>INVENTARIO<span class="outlined">S</span><span class="title-sticker">EN ACCIÓN <span>↗</span></span></h1>
+   <p>Un almacén que cobra vida. Descubre cómo <strong>entran, se guardan y salen</strong> los productos durante diez años simulados.</p>
+   <div class="hero-links"><a class="hero-primary" href="#almacen">Explorar almacén <span>↗</span></a><a class="hero-secondary" href="#resultados">Ver resultados ↓</a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg viewBox="0 0 540 340" class="lego-art" role="img"><defs><linearGradient id="bluegrad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#44d6ff"/><stop offset="1" stop-color="#2364ee"/></linearGradient><linearGradient id="orangegrad" x1="0" x2="1"><stop stop-color="#ffda5d"/><stop offset="1" stop-color="#f79423"/></linearGradient></defs>
+    <ellipse cx="266" cy="286" rx="208" ry="31" fill="#1a173a" opacity=".15"/>
+    <path d="M155 156 L300 82 L429 150 L283 228Z" fill="#f7c12e" stroke="#19181e" stroke-width="5"/><path d="M155 156 L283 228 L283 286 L155 215Z" fill="#f58d36" stroke="#19181e" stroke-width="5"/><path d="M283 228 L429 150 L429 214 L283 286Z" fill="#e56629" stroke="#19181e" stroke-width="5"/>
+    <path d="M215 128 L345 196 L375 179 L244 112Z" fill="#fff4b1" opacity=".9"/><path d="M283 228 L283 286" stroke="#121218" stroke-width="4"/>
+    <path d="M104 119 L210 68 L306 112 L201 165Z" fill="#7ef3dd" stroke="#19181e" stroke-width="5"/><path d="M104 119 L201 165 L201 211 L104 166Z" fill="#24c1a5" stroke="#19181e" stroke-width="5"/><path d="M201 165 L306 112 L306 158 L201 211Z" fill="#11917e" stroke="#19181e" stroke-width="5"/>
+    <path d="M275 84 L363 41 L453 82 L364 130Z" fill="url(#bluegrad)" stroke="#19181e" stroke-width="5"/><path d="M275 84 L364 130 L364 170 L275 123Z" fill="#3865d4" stroke="#19181e" stroke-width="5"/><path d="M364 130 L453 82 L453 122 L364 170Z" fill="#2c45af" stroke="#19181e" stroke-width="5"/>
+    <g fill="#b3f4ff" stroke="#19181e" stroke-width="4"><ellipse cx="326" cy="73" rx="24" ry="13"/><ellipse cx="376" cy="48" rx="24" ry="13"/></g>
+    <path d="M201 165 L201 211" stroke="#19181e" stroke-width="5"/><circle cx="115" cy="55" r="18" fill="#ff6269" stroke="#19181e" stroke-width="4"/><path d="M64 222 L76 211 L85 229 L104 221" fill="none" stroke="#7449f7" stroke-width="10" stroke-linecap="round"/><path d="M448 29 l14 -11 7 18 21 -3 -10 18" fill="#fdde4d" stroke="#19181e" stroke-width="4"/><text x="358" y="251" font-size="42" font-weight="900" fill="#111">(s,S)</text>
+   </svg>
+   <span class="art-label art-label-one">📦  LOTES FEFO</span><span class="art-label art-label-two">60 DÍAS</span>
+  </div>
+ </section>
+ <section class="metrics" id="metricas" aria-label="Indicadores generales">
+  <article class="metric-yellow"><small>MENOR COSTO ANUAL</small><strong id="mejorCosto">—</strong><span>unidades monetarias</span></article>
+  <article class="metric-purple"><small>CONFIGURACIÓN</small><strong id="mejorPar">—</strong><span>punto s · objetivo S</span></article>
+  <article class="metric-green"><small>DEMANDA ATENDIDA</small><strong id="mejorDemanda">—</strong><span>promedio de la alternativa</span></article>
+  <article class="metric-coral"><small>PRUEBA χ²</small><strong id="estadistico">—</strong><span id="estadoChi">10 intervalos · α 0,05</span></article>
+ </section>
+ <section class="panel panel-almacen" id="almacen">
+  <div class="panel-heading"><div><span class="eyebrow">01 / FLUJO DEL INVENTARIO</span><h2>EL ALMACÉN <em>EN ACCIÓN</em> <span class="tiny-star">✳</span></h2><p>Sigue los productos por las cuatro etapas del almacén.</p></div></div>
+  <div class="sim-toolbar">
+   <label class="selector">CONFIGURACIÓN <select id="escenario" aria-label="Elegir configuración de inventario"></select></label>
+   <label class="selector">AÑO SIMULADO <select id="anio" aria-label="Elegir año"></select></label>
+   <div class="day-controller"><button type="button" id="anterior" title="Día anterior">←</button><strong id="diaTitulo">Día 1</strong><button type="button" id="siguiente" title="Día siguiente">→</button></div>
+   <button type="button" class="btn-play" id="reproducir">▶ Reproducir</button>
+  </div>
+  <div class="sim-rango"><label for="dia" id="rangoTitulo">Año 1 · día 1 de 365</label><input id="dia" type="range" min="1" max="365" value="1" aria-label="Día dentro del año seleccionado"><span id="fechaEstado">Día global 1 de 3.650</span></div>
+  <div class="fases" id="fases"><button type="button" data-fase="0">01 <span>Caducidad</span></button><button type="button" data-fase="1">02 <span>Recepción</span></button><button type="button" data-fase="2">03 <span>Ventas FEFO</span></button><button type="button" data-fase="3">04 <span>Reposición</span></button></div>
+  <div class="sim-espacio">
+   <div class="sim-escena-col">
+    <div class="escena3d" id="escena3d" aria-label="Maqueta fija del almacén: recepción, estanterías, despacho y vencidos. Los lotes cambian según el día seleccionado.">
+     <div class="escena-decor decor-a"></div><div class="escena-decor decor-b"></div>
+     <div class="escena-corner">INVENTARIO <b>PLAYGROUND</b><span>✳ VISTA FIJA</span></div>
+     <div class="camara3d" id="camara3d"><div class="mundo3d">
+      <div class="piso3d"></div>
+      <svg class="rutas-flujo" viewBox="0 0 760 440" aria-hidden="true">
+       <defs>
+        <marker id="punta-entrada" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" viewBox="0 0 12 12" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#259edb"/></marker>
+        <marker id="punta-despacho" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" viewBox="0 0 12 12" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#ed9b26"/></marker>
+        <marker id="punta-caduca" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" viewBox="0 0 12 12" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#ee6873"/></marker>
+       </defs>
+       <path class="flecha flecha-entrada" d="M138 246 C160 246 165 235 182 235" marker-end="url(#punta-entrada)"/>
+       <path class="flecha flecha-despacho" d="M578 258 C598 258 607 255 619 255" marker-end="url(#punta-despacho)"/>
+       <path class="flecha flecha-caduca" d="M571 109 C590 96 602 93 617 94" marker-end="url(#punta-caduca)"/>
+      </svg>
+      <div class="zona3d zona-entrada"><span class="zona-titulo">01 / RECEPCIÓN</span><div class="plataforma"></div><div class="camion3d"><div class="camion-caja"></div><div class="cabina3d"></div><div class="rueda3d uno"></div><div class="rueda3d dos"></div></div></div>
+      <div class="zona3d zona-racks"><span class="zona-titulo">02 / ESTANTERÍAS</span><div class="rack-estructura" id="rackEstructura" aria-hidden="true"></div><div class="estantes3d" id="estantes3d"></div></div>
+      <div class="zona3d zona-salida"><span class="zona-titulo">03 / DESPACHO</span><div class="muelle3d"></div></div>
+      <div class="zona3d zona-vencidos"><span class="zona-titulo">04 / VENCIDOS</span><div class="contenedor-vencidos"><span id="vencidosEnZona" class="vencidos-cantidad" aria-label="Unidades vencidas en el día">0 u.</span></div></div>
+      <div class="operario-juguete" aria-hidden="true"><div class="casco"></div><div class="rostro"><span>•ᴗ•</span></div><div class="chaleco"></div><div class="brazo-izq"></div><div class="brazo-der"></div><div class="pierna-izq"></div><div class="pierna-der"></div></div>
+      <div class="paquete-viaje" id="paqueteViaje" hidden><span id="paqueteValor">📦</span></div>
+     </div></div>
+     <div class="escena-leyenda"><span><i class="marca-almacen ingreso"></i> Entrada</span><span><i class="marca-almacen lotes"></i> Almacenado</span><span><i class="marca-almacen salida"></i> Ventas</span><span><i class="marca-almacen perdida"></i> Vencidos</span></div>
+    </div>
+   </div>
+   <aside class="sim-detalles"><div class="estado-operacion"><small>LO QUE OCURRE AHORA</small><h3 id="faseTitulo">Cargando almacén…</h3><p id="faseDescripcion">Selecciona un día y observa sus movimientos.</p><div class="evento-flujo" id="eventoFlujo">—</div></div>
+    <div class="estado-cifras"><div><small>EN ESTANTES</small><strong id="existenciasFase">—</strong></div><div><small>POR LLEGAR</small><strong id="pendientesFase">—</strong></div></div>
+    <details class="lotes-details"><summary>Ver lotes del almacén <span>⌄</span></summary><div class="inventario-lotes" id="listaLotes"></div></details>
+    <div class="tip-fefo">FEFO <span>→ Primero sale el lote que vence antes.</span></div><button type="button" class="btn-demo-vencido" id="verVencimientoReal">Ver vencimiento real · día 61</button>
+   </aside>
+  </div>
+  <div class="flujo-resumen"><h3>EN ESTE DÍA</h3><div class="day-tiles" id="dayTiles"></div></div>
+ </section>
+ <section id="resultados" class="section-title"><span class="eyebrow">02 / ANÁLISIS DE RESULTADOS</span><h2>LOS NÚMEROS <span>HABLAN.</span></h2><p>Resultados estadísticos en gráficas 2D, sin efectos 3D.</p></section>
+ <section class="grid2"><article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">COSTO ANUAL</span><h3>¿Qué escenario cuesta menos?</h3></div><span class="panel-symbol symbol-yellow">↘</span></div><div id="costosPlot" class="plot"></div></article><article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">COSTOS POR TIPO</span><h3>¿En qué se gasta?</h3></div><span class="panel-symbol symbol-purple">✳</span></div><div id="componentesPlot" class="plot"></div></article></section>
+ <section class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">INVENTARIO A LO LARGO DEL TIEMPO</span><h3 id="serieTitulo">Existencias del año seleccionado · 2D</h3></div><span class="panel-symbol symbol-green">↗</span></div><div id="seriePlot" class="plot shallow"></div></section>
+ <section class="grid2" id="modelo"><article class="panel chart-panel"><span class="eyebrow">PRUEBA DE UNIFORMIDAD</span><h3>Chi-cuadrado · LCG</h3><p>Frecuencias observadas y esperadas para 10.000 números uniformes.</p><div id="chiPlot" class="plot"></div></article><article class="panel model"><span class="eyebrow">MODELO MATEMÁTICO</span><h3>Las reglas del sistema</h3><div class="formula">IPₜ = Iₜ + Pₜ</div><p>La posición suma inventario disponible y pedidos pendientes.</p><div class="formula">Qₜ = S − IPₜ</div><p>Se repone si la posición llega al nivel s.</p><div class="formula">Cₜ = K·Nₜ + h·Iₜ + p·Fₜ + v·Vₜ</div><p>Pedidos + almacenamiento + demanda no atendida + vencimiento.</p><div class="notice">ℹ Los vencimientos dependen del escenario: en niveles altos puede haber caducidad.</div></article></section>
+ <section class="panel tabla-panel"><span class="eyebrow">03 / RESUMEN DEL EXPERIMENTO</span><h3>Las cinco configuraciones</h3><div class="table-wrap"><table id="tabla"><thead><tr><th>(s, S)</th><th>Costo anual</th><th>IC del 95 %</th><th>Atendida</th><th>Pedidos/año</th><th>Vencidos/año</th></tr></thead><tbody></tbody></table></div></section>
+ <footer><span>UNIVERSIDAD NACIONAL DE LOJA · SIMULACIÓN (s, S)</span><span>PYTHON MVC + KISS · DATOS SINTÉTICOS · 10 AÑOS</span></footer>
+</main></body></html>
