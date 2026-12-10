@@ -1,0 +1,18 @@
+"""Parámetros sintéticos del proyecto. Modificables para nuevos experimentos."""
+REABASTECIMIENTOS = [40, 60, 120, 700, 900]  # 5 escenarios: bajos, intermedio y altos con vencimientos
+INCREMENTO_OBJETIVO = 50
+DEMANDA_MEDIA = 12.0
+GAMMA_FORMA = 2
+GAMMA_ESCALA = 1.0
+VIDA_UTIL_DIAS = 60
+COSTO_PEDIDO = 35.0
+COSTO_ALMACENAMIENTO = 0.23
+COSTO_NO_ATENDIDO = 15.0
+COSTO_VENCIMIENTO = 20.0
+DIAS = 3650
+REPETICIONES = 30
+SEMILLA = 2026
+DIAS_VISUALIZACION = 0  # la traza anual se consulta bajo demanda
+CHI_INTERVALOS = 10
+CHI_CRITICO_95_GL9 = 16.919
+T_CRITICO_95_GL29 = 2.045229642
